@@ -1,0 +1,21 @@
+{
+  "name": "bni-architecture-labs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "demo": "node tools/demo.mjs",
+    "test": "node --test",
+    "express": "node sesi-01/01-application-structure/code-contoh-express/server.mjs",
+    "react": "vite sesi-01/01-application-structure/code-contoh-react",
+    "build:react": "vite build sesi-01/01-application-structure/code-contoh-react",
+    "services": "node sesi-01/04-architecture-styles/code-contoh-microservices/serve.mjs"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": { "vite": "^7.3.0" }
+}

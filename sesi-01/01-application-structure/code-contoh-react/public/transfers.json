@@ -1,0 +1,4 @@
+[
+  { "id": "T-01", "recipient": "Nadia", "amount": 50000 },
+  { "id": "T-02", "recipient": "Bima", "amount": 75000 }
+]
