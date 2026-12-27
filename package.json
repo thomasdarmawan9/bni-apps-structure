@@ -3,19 +3,30 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "demo": "node tools/demo.mjs",
-    "test": "node --test",
+    "test": "node --experimental-sqlite --test",
     "express": "node sesi-01/01-application-structure/code-contoh-express/server.mjs",
     "react": "vite sesi-01/01-application-structure/code-contoh-react",
     "build:react": "vite build sesi-01/01-application-structure/code-contoh-react",
-    "services": "node sesi-01/04-architecture-styles/code-contoh-microservices/serve.mjs"
+    "services": "node sesi-01/04-architecture-styles/code-contoh-microservices/serve.mjs",
+    "s2:api": "node --experimental-sqlite sesi-02/alp-dummy/backend-node/server.mjs",
+    "s2:web": "vite sesi-02/alp-dummy/frontend --host 127.0.0.1 --strictPort",
+    "s2:build": "vite build sesi-02/alp-dummy/frontend",
+    "s2:test": "node --experimental-sqlite --test sesi-02/04-testing-openapi/node/*.test.mjs",
+    "s2:e2e": "playwright test --config sesi-02/04-testing-openapi/playwright.config.mjs"
   },
   "dependencies": {
     "express": "^5.2.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
-  "devDependencies": { "vite": "^7.3.0" }
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "^13.1.0",
+    "@playwright/test": "^1.66.1",
+    "vite": "^7.3.0"
+  }
 }

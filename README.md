@@ -1,10 +1,13 @@
-# BNI ODP IT Developer · Sesi 1
+# BNI ODP IT Developer · Architecture Labs
 
-Lab **Software Architecture & Application Design** dengan skenario transfer simulasi. Proyek ini menggunakan data contoh dan penyimpanan lokal dalam memori. Di setiap lab, bandingkan cara kerja **before** dan **after**, lalu cocokkan hasilnya dengan panduan bab.
+| Sesi | Proyek latihan | Mulai |
+| --- | --- | --- |
+| Sesi 1 · Software Architecture & Application Design | Contoh arsitektur dan design patterns dengan transfer simulasi | [Panduan Sesi 1](#sesi-1--mulai-dari-sini) |
+| Sesi 2 · Architecture Implementation & End-to-End Integration | Inventaris ALP dummy dengan React dan pilihan backend Express atau Spring Boot | [Panduan Sesi 2](sesi-02/README.md) |
 
 Sumber materi · [Sesi 1 — Frontend & Backend Architecture](https://docs.google.com/presentation/d/1AaoiPg8VS9tEQ_2p7vhKGEZz8x4MFiBA-NinzS6bXbo/edit)
 
-## Mulai dari sini
+## Sesi 1 · Mulai dari sini
 
 Jalankan dari folder ini dengan Node.js 22.12 atau lebih baru dan npm.
 
@@ -27,7 +30,7 @@ mvn -f sesi-01/01-application-structure/code-contoh-spring-boot/pom.xml test
 
 Buka [React di port 5173](http://localhost:5173/) saat Vite berjalan dan pilih tombol **Before** atau **After**. Untuk Spring Boot, gunakan JDK 17 atau lebih baru dan Maven 3.9, lalu ikuti langkah menjalankan kedua profil di panduan bab 1. Contoh perintah HTTP memakai PowerShell.
 
-## Peta proyek
+## Peta proyek Sesi 1
 
 | Folder | Slide | Lab |
 | --- | --- | --- |

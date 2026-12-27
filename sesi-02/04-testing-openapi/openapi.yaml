@@ -1,0 +1,113 @@
+openapi: 3.0.3
+info:
+  title: API Inventaris ALP
+  description: Kontrak bersama Express dan Spring Boot untuk lab Sesi 2.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:3200
+paths:
+  /api/items:
+    get:
+      operationId: listItems
+      summary: Ambil daftar item
+      responses:
+        '200':
+          description: Daftar diurutkan berdasarkan ID. Koleksi baru berupa array kosong.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Item'
+              example:
+                - id: 21
+                  name: Kabel HDMI
+    post:
+      operationId: createItem
+      summary: Tambah item
+      description: Spasi di awal dan akhir dibuang. Nama unik tanpa membedakan huruf besar dan kecil.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateItem'
+            example:
+              name: Kabel HDMI
+      responses:
+        '201':
+          description: Item tersimpan dan mendapat ID.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+              example:
+                id: 21
+                name: Kabel HDMI
+        '400':
+          description: Nama kosong, tipe atau panjang salah, atau JSON tidak lengkap.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+              examples:
+                invalidName:
+                  value:
+                    code: VALIDATION_ERROR
+                    message: Name is required
+                malformedJson:
+                  value:
+                    code: INVALID_JSON
+                    message: Malformed JSON body
+        '409':
+          description: Nama item sudah dipakai.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+              example:
+                code: DUPLICATE_ITEM
+                message: An item with that name already exists
+        '415':
+          description: Request memakai media type selain application/json.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+              example:
+                code: UNSUPPORTED_MEDIA_TYPE
+                message: Request must be JSON
+components:
+  schemas:
+    CreateItem:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          pattern: '^\s*\S(?:[\s\S]{0,78}\S)?\s*$'
+          description: Harus berisi 1–80 karakter setelah spasi di awal dan akhir dibuang.
+    Item:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        name:
+          type: string
+    ApiError:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string

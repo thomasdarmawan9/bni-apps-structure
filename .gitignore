@@ -2,3 +2,6 @@ node_modules/
 dist/
 target/
 .vite/
+.lab-data/
+playwright-report/
+test-results/

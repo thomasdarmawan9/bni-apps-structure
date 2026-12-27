@@ -1,0 +1,25 @@
+@baseUrl = http://127.0.0.1:3200
+
+### GET koleksi
+GET {{baseUrl}}/api/items
+
+### POST valid · 201 pada database yang belum berisi nama ini
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{"name":"Kabel HDMI"}
+
+### POST nama kosong · 400
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{"name":"   "}
+
+### POST duplikat dengan kapitalisasi lain · 409
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{"name":"kabel hdmi"}
+
+### GET setelah POST · 200 dengan item tersimpan
+GET {{baseUrl}}/api/items
