@@ -1,5 +1,7 @@
 # BNI ODP IT Developer · Architecture Labs
 
+Mulai dari [Panduan Peserta](PANDUAN-PESERTA.md) untuk clone repo, mencoba Before/After di kedua sesi, dan menerapkan latihan ke project ALP kamu.
+
 | Sesi | Proyek latihan | Mulai |
 | --- | --- | --- |
 | Sesi 1 · Software Architecture & Application Design | Contoh arsitektur dan design patterns dengan transfer simulasi | [Panduan Sesi 1](#sesi-1--mulai-dari-sini) |
